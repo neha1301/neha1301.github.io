@@ -82,7 +82,7 @@ export const skillGroups: SkillGroup[] = [
     id: "cloud",
     title: "Cloud & Infrastructure",
     marker: "cloud",
-    blurb: "AWS and GCP primitives.",
+    blurb: "Cloud networking, compute and security.",
     items: [
       { name: "AWS", icon: "aws" },
       { name: "GCP", icon: "gcp" },
@@ -99,7 +99,7 @@ export const skillGroups: SkillGroup[] = [
     id: "kubernetes",
     title: "Kubernetes & Platform Engineering",
     marker: "kubernetes",
-    blurb: "Cluster platforms and delivery.",
+    blurb: "Container orchestration and platform operations.",
     items: [
       { name: "Kubernetes", icon: "kubernetes" },
       { name: "EKS", icon: "eks" },
@@ -117,7 +117,7 @@ export const skillGroups: SkillGroup[] = [
     id: "iac",
     title: "Infrastructure as Code & CI/CD",
     marker: "iac",
-    blurb: "Provisioning, delivery and policy.",
+    blurb: "Infrastructure provisioning and deployment automation.",
     items: [
       { name: "Terraform", icon: "terraform" },
       { name: "ArgoCD", icon: "argocd" },
@@ -132,7 +132,7 @@ export const skillGroups: SkillGroup[] = [
     id: "observability",
     title: "Observability & SRE",
     marker: "observability",
-    blurb: "Signals, reliability and investigation.",
+    blurb: "Monitoring, alerting and production reliability.",
     items: [
       { name: "Prometheus", icon: "prometheus" },
       { name: "Grafana", icon: "grafana" },
@@ -153,7 +153,7 @@ export const skillGroups: SkillGroup[] = [
     id: "programming",
     title: "Programming & Systems",
     marker: "programming",
-    blurb: "Automation, services and data stores.",
+    blurb: "Scripting, automation and databases.",
     items: [
       { name: "Python", icon: "python" },
       { name: "Bash", icon: "bash" },

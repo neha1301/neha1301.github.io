@@ -19,10 +19,9 @@ import {
   SiPython,
   SiTerraform,
   SiGnubash,
-  SiOpenjdk,
   SiVictoriametrics,
 } from "react-icons/si";
-import { FaAws } from "react-icons/fa";
+import { FaAws, FaJava } from "react-icons/fa";
 import {
   Activity,
   BellRing,
@@ -111,7 +110,7 @@ export const techIcons: Record<SkillIconKey, IconSpec> = {
   bash: { Icon: SiGnubash, color: "#6ec06e" },
   linux: { Icon: SiLinux, color: "#f2c94c" },
   fastapi: { Icon: SiFastapi, color: "#009688" },
-  java: { Icon: SiOpenjdk, color: "#ed8b00" },
+  java: { Icon: FaJava, color: "#007396" },
   sql: { Icon: Database, color: "#94a3b8" },
   postgres: { Icon: SiPostgresql, color: "#4169e1" },
   mysql: { Icon: SiMysql, color: "#4479a1" },

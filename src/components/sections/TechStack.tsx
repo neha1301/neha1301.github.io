@@ -36,8 +36,8 @@ export function TechStack() {
               delay={0.05 * gi}
               className="border-b border-border last:border-b-0"
             >
-              <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-[210px_1fr] md:gap-7">
-                <div className="flex items-center gap-3 md:items-start">
+              <div className="grid items-center gap-3 px-4 py-3 sm:px-5 sm:py-3.5 md:grid-cols-[210px_1fr] md:gap-x-7">
+                <div className="flex items-center gap-3">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border bg-bg-elevated text-fg-muted">
                     <Marker className="h-4 w-4" aria-hidden="true" />
                   </span>
