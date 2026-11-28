@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: project.name,
-    description: project.summary,
+    description: project.description,
     alternates: { canonical: `/projects/${project.id}/` },
   };
 }
@@ -39,7 +40,7 @@ function DetailSection({
 }: {
   id: string;
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <section className="mt-9" aria-labelledby={id}>
@@ -54,7 +55,7 @@ function DetailSection({
   );
 }
 
-function BodyText({ children }: { children: React.ReactNode }) {
+function BodyText({ children }: { children: ReactNode }) {
   return (
     <p className="mt-3 text-[0.9375rem] leading-[1.8] text-fg-muted sm:text-base">
       {children}
@@ -62,7 +63,22 @@ function BodyText({ children }: { children: React.ReactNode }) {
   );
 }
 
-function ProjectPage({ project }: { project: Project }) {
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-2 border-l border-border pl-4">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="text-[0.9375rem] leading-[1.75] text-fg-muted sm:text-base"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectArticle({ project }: { project: Project }) {
   return (
     <Section id="project-detail" divided className="py-10! md:py-12! lg:py-16!">
       <article className="mx-auto max-w-3xl">
@@ -78,34 +94,26 @@ function ProjectPage({ project }: { project: Project }) {
           <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-fg sm:text-4xl">
             {project.name}
           </h1>
-          <BodyText>{project.summary}</BodyText>
+          <BodyText>{project.description}</BodyText>
           <p className="mt-5 font-mono text-[11px] leading-relaxed text-fg-subtle">
             Stack: {project.stack.join(" · ")}
           </p>
         </header>
 
-        <DetailSection id="problem" title="Problem">
+        <DetailSection id="overview" title="Project overview">
+          {project.overview.map((paragraph) => (
+            <BodyText key={paragraph}>{paragraph}</BodyText>
+          ))}
+        </DetailSection>
+
+        <DetailSection
+          id="problem"
+          title="Problem statement and motivation"
+        >
           <BodyText>{project.problem}</BodyText>
         </DetailSection>
 
-        <DetailSection id="solution" title="Solution">
-          <BodyText>{project.solution}</BodyText>
-        </DetailSection>
-
-        <DetailSection id="implementation" title="Implementation">
-          <ul className="mt-4 space-y-2 border-l border-border pl-4">
-            {project.implementation.map((item) => (
-              <li
-                key={item}
-                className="text-[0.9375rem] leading-[1.75] text-fg-muted sm:text-base"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </DetailSection>
-
-        <DetailSection id="architecture" title="Architecture">
+        <DetailSection id="architecture" title="System architecture">
           <ul className="mt-4 border-t border-border">
             {project.architecture.map((node, index) => (
               <li
@@ -126,65 +134,45 @@ function ProjectPage({ project }: { project: Project }) {
           </ul>
         </DetailSection>
 
+        <DetailSection id="implementation" title="Technical implementation">
+          <BulletList items={project.implementation} />
+        </DetailSection>
+
         <DetailSection id="capabilities" title="Key capabilities">
-          <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-            {project.capabilities.map((capability) => (
-              <li
-                key={capability}
-                className="flex gap-2.5 text-[0.9375rem] leading-relaxed text-fg-muted sm:text-base"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.6rem] h-1 w-1 shrink-0 rounded-full bg-accent"
-                />
-                {capability}
-              </li>
-            ))}
-          </ul>
+          <BulletList items={project.capabilities} />
         </DetailSection>
 
-        <DetailSection id="tradeoffs" title="Engineering trade-offs">
-          <ul className="mt-4 space-y-2 border-l border-border pl-4">
-            {project.tradeoffs.map((tradeoff) => (
-              <li
-                key={tradeoff}
-                className="text-[0.9375rem] leading-[1.75] text-fg-muted sm:text-base"
-              >
-                {tradeoff}
-              </li>
-            ))}
-          </ul>
+        <DetailSection
+          id="decisions"
+          title="Engineering decisions and design trade-offs"
+        >
+          <BulletList items={project.decisions} />
         </DetailSection>
 
-        <DetailSection id="impact" title="Impact">
-          <BodyText>
-            <span className="font-medium text-fg">{project.impact.headline}</span>{" "}
-            {project.impact.description}
-          </BodyText>
-          {project.impact.detail ? (
-            <p className="mt-2 font-mono text-[11px] leading-relaxed text-fg-subtle">
-              {project.impact.detail}
-            </p>
-          ) : null}
+        <DetailSection id="usage" title="Usage and deployment">
+          <BulletList items={project.usage} />
+        </DetailSection>
+
+        <DetailSection id="repository" title="GitHub repository">
+          <div className="mt-4">
+            <a
+              href={project.repository.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-accent-text transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              <GithubIcon className="h-4 w-4 fill-current" />
+              {project.repository.label}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </DetailSection>
 
         <footer className="mt-10 border-t border-border pt-6">
-          <a
-            href={project.repository.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium text-accent-text transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-          >
-            <GithubIcon className="h-4 w-4 fill-current" />
-            {project.repository.label}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <div className="mt-5">
-            <Link href="/#project" className={backLinkClass}>
-              <span aria-hidden="true">←</span>
-              Back to Open-source engineering
-            </Link>
-          </div>
+          <Link href="/#project" className={backLinkClass}>
+            <span aria-hidden="true">←</span>
+            Back to Open-source engineering
+          </Link>
         </footer>
       </article>
     </Section>
@@ -197,5 +185,5 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   if (!project) notFound();
 
-  return <ProjectPage project={project} />;
+  return <ProjectArticle project={project} />;
 }
