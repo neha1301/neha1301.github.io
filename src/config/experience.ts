@@ -32,7 +32,7 @@ export const experience: ExperienceCompany[] = [
     location: "Gurugram, Haryana, India",
     logo: "/logos/bharatpe.png",
     summary:
-      "Own observability and reliability for two business verticals, with a focus on alert quality and shared monitoring.",
+      "Own infrastructure, application operations, and reliability across two business verticals, including deployments, production troubleshooting, and observability.",
     contributions: [
       {
         label: "Alert quality",
@@ -50,7 +50,15 @@ export const experience: ExperienceCompany[] = [
           "Moved logging and dashboards from paid tooling to Grafana, Prometheus and Loki, removing licence dependency while owning end-to-end observability.",
       },
     ],
-    stack: ["Kubernetes", "AWS", "Prometheus", "Grafana", "Loki"],
+    stack: [
+      "Kubernetes",
+      "AWS",
+      "Prometheus",
+      "Grafana",
+      "OpenTelemetry",
+      "Loki",
+      "Tempo",
+    ],
   },
   {
     id: "devtron",

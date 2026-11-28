@@ -62,17 +62,24 @@ export const caseStudies: CaseStudy[] = [
     category: "Observability",
     title: "Building a Centralized Observability Platform",
     description:
-      "Unifying monitoring, alerting, and operational visibility across 30+ Kubernetes clusters while transitioning to an open-source observability stack.",
-    technologies: ["Prometheus", "Grafana", "Loki", "Tempo", "Kubernetes"],
+      "Unifying monitoring, alerting, and operational visibility across 15+ Kubernetes clusters while transitioning to an open-source observability stack.",
+    technologies: [
+      "Prometheus",
+      "Grafana",
+      "OpenTelemetry",
+      "Loki",
+      "Tempo",
+      "Kubernetes",
+    ],
     article: {
       eyebrow: "Observability",
-      scopeLine: "30+ Production Clusters · 10–15 Services · Open-Source Observability",
+      scopeLine: "15+ Production Clusters · 5–10 Services · Open-Source Observability",
       sections: [
         {
           id: "overview",
           heading: "Overview",
           paragraphs: [
-            "Monitoring had become fragmented across 30+ production clusters, with cluster-specific dashboards, service-level alerts, and proprietary tools slowing incident investigation.",
+            "Monitoring had become fragmented across 15+ production clusters, with cluster-specific dashboards, service-level alerts, and proprietary tools slowing incident investigation.",
             "The goal was one platform that improved visibility, reduced alert noise, and gave on-call engineers and service owners a consistent troubleshooting path.",
           ],
         },
@@ -95,21 +102,21 @@ export const caseStudies: CaseStudy[] = [
               id: "alerting",
               heading: "Centralized Alerting",
               paragraphs: [
-                "Reviewed rules across 10–15 services, removed noisy and non-actionable conditions, and restructured alerts around meaningful operational signals. Conditions and severity were reviewed to separate actionable incidents from informational alerts instead of simply suppressing notifications.",
+                "Reviewed rules across 5–10 services, removed noisy and non-actionable conditions, and restructured alerts around meaningful operational signals. Conditions and severity were reviewed to separate actionable incidents from informational alerts instead of simply suppressing notifications.",
               ],
             },
             {
               id: "visibility",
               heading: "Unified Visibility",
               paragraphs: [
-                "Built Grafana dashboards covering 30+ production clusters, removing the need to navigate individual dashboards during incidents. The shared view helped engineers identify affected services, narrow infrastructure issues, and inspect clusters from one interface.",
+                "Built Grafana dashboards covering 15+ production clusters, removing the need to navigate individual dashboards during incidents. The shared view helped engineers identify affected services, narrow infrastructure issues, and inspect clusters from one interface.",
               ],
             },
             {
               id: "stack",
               heading: "Open-Source Migration",
               paragraphs: [
-                "Moved monitoring to Prometheus, Grafana, Loki, and Tempo for greater control over configurations, alert definitions, and workflows while reducing vendor dependency.",
+                "Moved monitoring to Prometheus, Grafana, OpenTelemetry, Loki, and Tempo for greater control over configurations, alert definitions, and workflows while reducing vendor dependency.",
               ],
               tables: [
                 {
@@ -118,6 +125,7 @@ export const caseStudies: CaseStudy[] = [
                   rows: [
                     ["Prometheus", "Metrics collection and alert rule evaluation"],
                     ["Grafana", "Centralized visualization and dashboards"],
+                    ["OpenTelemetry", "Instrumentation and telemetry collection"],
                     ["Loki", "Log aggregation and investigation"],
                     ["Tempo", "Distributed tracing where available"],
                   ],
@@ -138,12 +146,12 @@ export const caseStudies: CaseStudy[] = [
                 [
                   "Monitoring",
                   "Individual cluster dashboards",
-                  "Centralized visibility across 30+ clusters",
+                  "Centralized visibility across 15+ clusters",
                 ],
                 [
                   "Alerting",
                   "High-volume, fragmented alerts",
-                  "Restructured rules across 10–15 services",
+                  "Restructured rules across 5–10 services",
                 ],
                 [
                   "Tooling",
@@ -172,7 +180,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "cloud-migration",
     slug: "cloud-migration",
-    category: "Cloud migration",
+    category: "Cloud Migration",
     title: "Migrating 10+ Kubernetes Clusters from AWS EKS to GCP GKE",
     description:
       "Migrating Kubernetes infrastructure across cloud providers, achieving approximately 20% infrastructure cost reduction with zero production downtime.",

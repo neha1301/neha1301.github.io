@@ -18,13 +18,13 @@ const metrics: {
   {
     id: "environments",
     value: "30+",
-    label: "Zero-downtime upgrades",
+    label: "Zero-downtime Kubernetes upgrades",
     icon: Server,
   },
   {
     id: "no-escalation",
     value: "95%",
-    label: "Incidents without escalation",
+    label: "Incidents resolved without escalation",
     icon: ShieldCheck,
   },
   {
