@@ -27,28 +27,22 @@ const channels = [
 
 export function Contact() {
   return (
-    <Section id="contact" divided className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute -bottom-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,var(--accent-soft),transparent_68%)]" />
-      </div>
-
+    <Section id="contact" divided>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <SectionHeading
             index="08"
             eyebrow="Contact"
-            title="Let’s talk about keeping systems up."
-            description="Open to Site Reliability, Platform and DevOps roles. If you’re hiring for someone who owns production after it ships, email is fastest."
+            title="Let's connect."
+            description="Open to opportunities in Site Reliability Engineering, Platform Engineering, and DevOps. Always happy to connect and discuss engineering, infrastructure, and reliability."
           />
 
           <Reveal delay={0.12}>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
-                href={site.links.emailCompose}
+                href={site.links.email}
                 size="lg"
+                className="shadow-none hover:shadow-none"
                 icon={<Mail className="h-4 w-4" aria-hidden="true" />}
               >
                 Email me
