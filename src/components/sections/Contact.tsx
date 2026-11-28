@@ -31,8 +31,6 @@ export function Contact() {
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <SectionHeading
-            index="08"
-            eyebrow="Contact"
             title="Let's connect."
             description="Open to opportunities in Site Reliability Engineering, Platform Engineering, and DevOps. Always happy to connect and discuss engineering, infrastructure, and reliability."
           />
