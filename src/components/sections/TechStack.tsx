@@ -20,8 +20,6 @@ export function TechStack() {
   return (
     <Section id="skills" divided>
       <SectionHeading
-        index="05"
-        eyebrow="Technical expertise"
         title="The tools behind the work."
         description="Technologies I use to build, automate, and operate reliable production infrastructure."
       />
