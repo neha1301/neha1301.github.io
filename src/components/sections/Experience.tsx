@@ -23,7 +23,7 @@ export function Experience() {
         {/* Rail */}
         <span
           aria-hidden="true"
-          className="absolute left-[7px] top-2 hidden h-[calc(100%-1rem)] w-px bg-border sm:block"
+          className="absolute left-[7px] top-2 hidden h-[calc(100%-1rem)] w-px bg-gradient-to-b from-accent/50 via-border to-transparent sm:block"
         />
 
         <ol className="space-y-6">

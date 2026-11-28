@@ -8,61 +8,77 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Soft Slate surfaces */
-  --bg: #1e293b;
-  --bg-elevated: #243247;
-  --surface: #2d3b50;
-  --surface-2: #34435a;
-  --surface-3: #3b4a61;
+  /* Soft Slate surfaces — lighter blue-slate tones with layered depth */
+  --bg: #253449;
+  --bg-elevated: #2c3c53;
+  --surface: #33445c;
+  --surface-2: #3b4d66;
+  --surface-3: #445771;
 
   /* Lines */
-  --border: #475569;
-  --border-strong: #64748b;
+  --border: #52657f;
+  --border-strong: #6b7f9c;
 
   /* Text */
   --fg: #f8fafc;
-  --fg-muted: #cbd5e1;
-  --fg-subtle: #cbd5e1;
+  --fg-muted: #d6e1ee;
+  --fg-subtle: #b8c7d9;
 
-  /* Accent — soft slate blue */
+  /* Accent — soft blue with a cooler secondary wash */
   --accent: #93c5fd;
-  --accent-text: #93c5fd;
+  --accent-text: #bfdbfe;
   --accent-fg: #0f172a;
-  --accent-soft: rgb(147 197 253 / 0.12);
-  --accent-2: #93c5fd;
-  --accent-2-soft: rgb(147 197 253 / 0.1);
+  --accent-soft: rgb(147 197 253 / 0.14);
+  --accent-2: #a5b4fc;
+  --accent-2-soft: rgb(165 180 252 / 0.12);
 
   /* Effects */
   --ring: rgb(147 197 253 / 0.55);
-  --grid-line: rgb(248 250 252 / 0.045);
-  --shadow-color: 215 28% 12%;
+  --grid-line: rgb(248 250 252 / 0.055);
+  --shadow-color: 215 30% 18%;
 }
 
 .light {
-  /* Soft Slate light companion. */
-  --bg: #f8fafc;
+  /* Soft Slate light companion — cool paper with blue ambient washes. */
+  --bg: #f5f8fd;
   --bg-elevated: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --surface-3: #e2e8f0;
+  --surface-2: #eff5fc;
+  --surface-3: #e3edf9;
 
-  --border: #cbd5e1;
-  --border-strong: #94a3b8;
+  --border: #c7d5e8;
+  --border-strong: #9fb2cc;
 
   --fg: #1e293b;
   --fg-muted: #475569;
   --fg-subtle: #64748b;
 
-  /* Blue surfaces stay #93C5FD; darker text variant keeps links at WCAG AA. */
+  /* Blue surfaces stay soft; darker text variant keeps links at WCAG AA. */
   --accent: #93c5fd;
   --accent-text: #1d4ed8;
   --accent-fg: #0f172a;
-  --accent-soft: rgb(147 197 253 / 0.18);
-  --accent-2: #93c5fd;
-  --accent-2-soft: rgb(147 197 253 / 0.16);
+  --accent-soft: rgb(147 197 253 / 0.2);
+  --accent-2: #a5b4fc;
+  --accent-2-soft: rgb(165 180 252 / 0.18);
 
   --ring: rgb(29 78 216 / 0.45);
   --grid-line: rgb(30 41 59 / 0.06);
+}
+
+/* Ambient blue wash so light mode keeps the original depth. */
+.light body {
+  background-image:
+    radial-gradient(
+      60rem 40rem at 12% -8%,
+      rgb(147 197 253 / 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      45rem 35rem at 96% 2%,
+      rgb(165 180 252 / 0.14),
+      transparent 70%
+    );
+  background-attachment: fixed;
 }
 
 @theme inline {
@@ -238,8 +254,56 @@
    Utilities
    --------------------------------------------------------------------------- */
 
+@utility bg-grid {
+  background-image: linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(
+    circle at center,
+    var(--grid-line) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+@utility mask-fade-radial {
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    black 0%,
+    transparent 78%
+  );
+}
+
 @utility text-gradient {
-  color: var(--accent-text);
+  background-image: linear-gradient(
+    100deg,
+    var(--fg) 0%,
+    color-mix(in oklab, var(--fg) 62%, var(--accent)) 52%,
+    var(--accent) 100%
+  );
+  background-clip: text;
+  color: transparent;
 }
 
 @utility surface-card {
@@ -247,9 +311,13 @@
   border: 1px solid var(--border);
 }
 
-/* Flat, subtle tint for the experience section. */
+/* Soft blue accent wash for the primary content sections. */
 @utility highlight-band {
-  background-color: color-mix(in oklab, var(--accent) 4%, transparent);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 7%, transparent) 0%,
+    transparent 62%
+  );
 }
 
 @utility surface-glass {
