@@ -61,16 +61,6 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden px-5 pb-14 pt-24 sm:px-8 sm:pt-28 md:pb-20 md:pt-32"
     >
-      {/* Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="bg-grid mask-fade-radial absolute inset-0" />
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,var(--accent-soft),transparent_68%)]" />
-        <div className="absolute -right-24 top-32 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle_at_center,var(--accent-2-soft),transparent_70%)]" />
-      </div>
-
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Copy */}
         <div className="lg:col-span-7">
@@ -96,7 +86,7 @@ export function Hero() {
           <Reveal delay={0.1}>
             <h1 className="mt-7 max-w-2xl text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.035em] text-fg sm:text-[3.5rem] lg:text-[4rem]">
               Engineering reliability{" "}
-              <span className="text-gradient">beyond deployment.</span>
+              <span className="text-accent-text">beyond deployment.</span>
             </h1>
           </Reveal>
 
@@ -198,10 +188,6 @@ export function Hero() {
         <div className="lg:col-span-5">
           <Reveal delay={0.16} y={26}>
             <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 -z-10 rounded-2xl bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10 blur-2xl"
-              />
               <Terminal scenes={terminalScenes} />
             </div>
           </Reveal>
