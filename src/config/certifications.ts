@@ -1,9 +1,8 @@
 /**
  * Certifications.
  *
- * Verification links point at the public Credly badge for each credential.
- * Contest and DSA counts are deliberately omitted — at this career stage they
- * distract from the production reliability work above.
+ * Badge assets and issue dates were verified against the public Credly
+ * credentials linked below. Full credential evidence stays on Credly.
  */
 
 export interface Certification {
@@ -11,11 +10,10 @@ export interface Certification {
   name: string;
   shortName: string;
   issuer: string;
-  year: string;
-  description: string;
+  issueDate: string;
+  badge: string;
   href: string;
   hrefLabel: string;
-  skills: string[];
 }
 
 export const certifications: Certification[] = [
@@ -24,24 +22,19 @@ export const certifications: Certification[] = [
     name: "Certified Kubernetes Administrator",
     shortName: "CKA",
     issuer: "The Linux Foundation",
-    year: "2026",
-    description:
-      "Hands-on administrator certification covering cluster installation, workload management, networking, storage, and troubleshooting.",
+    issueDate: "May 2026",
+    badge: "/certifications/cka.png",
     href: "https://www.credly.com/badges/4e34fd34-6b0f-4e5f-ae82-7c296f10ccd1",
-    hrefLabel: "Verify on Credly",
-    skills: ["Cluster operations", "Networking", "Storage", "Troubleshooting"],
+    hrefLabel: "Verify Credential",
   },
   {
     id: "pca",
     name: "Prometheus Certified Associate",
     shortName: "PCA",
-    issuer: "CNCF / The Linux Foundation",
-    year: "2026",
-    description:
-      "Certification covering Prometheus fundamentals, instrumentation, querying with PromQL, alerting, and practical troubleshooting.",
+    issuer: "The Linux Foundation",
+    issueDate: "August 2026",
+    badge: "/certifications/pca.png",
     href: "https://www.credly.com/badges/42c070f7-827d-4fb5-b1a9-3bd24320c8c3",
-    hrefLabel: "Verify on Credly",
-    skills: ["PromQL", "Alerting", "Instrumentation", "Monitoring"],
+    hrefLabel: "Verify Credential",
   },
 ];
-

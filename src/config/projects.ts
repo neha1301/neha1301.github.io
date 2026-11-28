@@ -32,7 +32,7 @@ export const projects: Project[] = [
       "Incident-level alert deduplication.",
       "Context enrichment with timeout and failure handling.",
     ],
-    stack: ["Python", "FastAPI", "Kubernetes API", "Redis", "Slack API", "Helm"],
+    stack: ["Python", "FastAPI", "Kubernetes API", "Slack API", "Helm"],
     repository: {
       href: "https://github.com/neha1301/alertbrief",
       label: "View on GitHub",
