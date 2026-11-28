@@ -27,16 +27,16 @@ const channels = [
 
 export function Contact() {
   return (
-    <Section id="contact" divided>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <Section id="contact" divided className="md:py-14 lg:py-16">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-7">
           <SectionHeading
             title="Let's connect."
-            description="Open to opportunities in Site Reliability Engineering, Platform Engineering, and DevOps. Always happy to connect and discuss engineering, infrastructure, and reliability."
+            description="Interested in building reliable infrastructure, solving complex engineering problems, and exploring new opportunities in SRE, Platform Engineering, and DevOps."
           />
 
           <Reveal delay={0.12}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button
                 href={site.links.email}
                 size="lg"
@@ -58,7 +58,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <div className="mt-6 flex flex-col gap-1.5 text-sm text-fg-subtle sm:flex-row sm:items-center sm:gap-5">
+            <div className="mt-5 flex flex-col gap-1.5 text-sm text-fg-subtle sm:flex-row sm:items-center sm:gap-5">
               <span className="inline-flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {site.location}
@@ -76,7 +76,7 @@ export function Contact() {
 
         <div className="lg:col-span-5">
           <Reveal delay={0.1}>
-            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
+            <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
                 Email
               </p>
@@ -90,7 +90,7 @@ export function Contact() {
                 <CopyEmail email={site.email} />
               </div>
 
-              <ul className="mt-6 space-y-1 border-t border-border pt-5">
+              <ul className="mt-5 space-y-1 border-t border-border pt-4">
                 {channels.map((channel) => {
                   const Icon = channel.icon;
                   return (
